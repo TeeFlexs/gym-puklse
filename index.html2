@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Pulse - Build Your Body | North Nazimabad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: '#CCFF00', // Aapke logo ka original yellow
+                        dark: '#0A0A0A',
+                        darker: '#050505',
+                    },
+                    fontFamily: {
+                        display: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        
+        /* Smooth Page Transitions */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s ease-in; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #0A0A0A; display: flex; justify-content: center;
+            align-items: center; z-index: 9999; transition: opacity 0.5s;
+        }
+
+        .neon-glow:hover {
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #CCFF00; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-dark text-white font-sans selection:bg-neon selection:text-dark">
+
+    <div id="loader">
+        <div class="text-4xl font-black tracking-tighter text-white animate-pulse">
+            GYM<span class="text-neon">PULSE</span>
+        </div>
+    </div>
+
+    <div class="relative min-h-screen">
+        <canvas id="particles-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+        <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+                <div class="flex items-center cursor-pointer" onclick="router.navigate('home')">
+                    <span class="text-3xl font-black tracking-tighter">GYM<span class="text-neon">PULSE</span></span>
+                </div>
+                
+                <div class="hidden md:flex gap-8 items-center font-bold text-sm tracking-widest">
+                    <button onclick="router.navigate('home')" class="nav-link text-neon">HOME</button>
+                    <button onclick="router.navigate('services')" class="nav-link text-gray-300 hover:text-neon transition-colors">SERVICES</button>
+                    <button onclick="router.navigate('membership')" class="nav-link text-gray-300 hover:text-neon transition-colors">MEMBERSHIP</button>
+                    <button onclick="router.navigate('about')" class="nav-link text-gray-300 hover:text-neon transition-colors">ABOUT</button>
+                    <a href="https://wa.me/923000000000" target="_blank" class="bg-neon text-dark px-6 py-2 rounded-full font-black hover:scale-105 transition-transform neon-glow">JOIN NOW</a>
+                </div>
+
+                <button class="md:hidden text-2xl text-white" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobile-menu" class="hidden fixed inset-0 bg-darker z-[60] flex flex-col justify-center items-center gap-8 text-2xl font-black">
+            <button onclick="router.navigate('home')" class="hover:text-neon">HOME</button>
+            <button onclick="router.navigate('services')" class="hover:text-neon">SERVICES</button>
+            <button onclick="router.navigate('membership')" class="hover:text-neon">MEMBERSHIP</button>
+            <button onclick="router.navigate('about')" class="hover:text-neon">ABOUT</button>
+            <button onclick="toggleMobileMenu()" class="text-neon mt-8"><i class="fas fa-times text-4xl"></i></button>
+        </div>
+
+        <main class="relative z-10">
+            
+            <section id="home" class="page active">
+                <div class="relative h-screen flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070')] bg-cover bg-center opacity-30"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-dark"></div>
+                    
+                    <div class="relative text-center px-4 reveal">
+                        <div class="inline-block border border-neon text-neon px-4 py-1 rounded-full text-xs font-bold tracking-widest mb-6 uppercase">
+                            50% Discount on Early Registration
+                        </div>
+                        <h1 class="text-6xl md:text-9xl font-black tracking-tighter mb-6 italic leading-none uppercase">
+                            Build Your <br><span class="text-neon">Pulse</span>
+                        </h1>
+                        <p class="max-w-2xl mx-auto text-gray-400 text-lg md:text-xl mb-10">
+                            Karachi's premier fitness destination. State-of-the-art equipment and 
+                            professional coaching to help you reach your peak performance.
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-6">
+                            <button onclick="router.navigate('membership')" class="bg-neon text-dark px-10 py-4 rounded-xl font-black text-lg hover:scale-105 transition-all neon-glow">GET STARTED</button>
+                            <button class="border-2 border-white px-10 py-4 rounded-xl font-black text-lg hover:bg-white hover:text-dark transition-all">OUR GALLERY</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="py-24 bg-darker">
+                    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                        <div class="reveal">
+                            <i class="fas fa-dumbbell text-5xl text-neon mb-6"></i>
+                            <h3 class="text-xl font-bold mb-4">MODERN EQUIPMENT</h3>
+                            <p class="text-gray-500">Fully equipped with the latest weightlifting and cardio machines.</p>
+                        </div>
+                        <div class="reveal" style="transition-delay: 0.2s;">
+                            <i class="fas fa-user-shield text-5xl text-neon mb-6"></i>
+                            <h3 class="text-xl font-bold mb-4">EXPERT TRAINERS</h3>
+                            <p class="text-gray-500">Certified professionals to guide your fitness journey every step.</p>
+                        </div>
+                        <div class="reveal" style="transition-delay: 0.4s;">
+                            <i class="fas fa-clock text-5xl text-neon mb-6"></i>
+                            <h3 class="text-xl font-bold mb-4">FLEXIBLE HOURS</h3>
+                            <p class="text-gray-500">Open early morning till late night to fit your busy schedule.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="services" class="page min-h-screen pt-32 pb-20 px-4 bg-dark">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16 reveal">
+                        <h2 class="text-5xl font-black italic mb-4 uppercase">What We <span class="text-neon">Offer</span></h2>
+                        <div class="h-1 w-24 bg-neon mx-auto"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="p-8 bg-darker rounded-2xl border border-gray-900 hover:border-neon transition-all reveal">
+                            <h4 class="text-neon font-bold mb-4 tracking-widest">01.</h4>
+                            <h3 class="text-2xl font-bold mb-4">Body Building</h3>
+                            <p class="text-gray-500">Focused muscle growth programs with proper form guidance.</p>
+                        </div>
+                        <div class="p-8 bg-darker rounded-2xl border border-gray-900 hover:border-neon transition-all reveal">
+                            <h4 class="text-neon font-bold mb-4 tracking-widest">02.</h4>
+                            <h3 class="text-2xl font-bold mb-4">Weight Loss</h3>
+                            <p class="text-gray-500">High-intensity cardio and customized diet plans.</p>
+                        </div>
+                        <div class="p-8 bg-darker rounded-2xl border border-gray-900 hover:border-neon transition-all reveal">
+                            <h4 class="text-neon font-bold mb-4 tracking-widest">03.</h4>
+                            <h3 class="text-2xl font-bold mb-4">Yoga & Flex</h3>
+                            <p class="text-gray-500">Improve mobility and mental health with expert yoga sessions.</p>
+                        </div>
+                        <div class="p-8 bg-darker rounded-2xl border border-gray-900 hover:border-neon transition-all reveal">
+                            <h4 class="text-neon font-bold mb-4 tracking-widest">04.</h4>
+                            <h3 class="text-2xl font-bold mb-4">Personal Training</h3>
+                            <p class="text-gray-500">One-on-one sessions tailored specifically to your goals.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="membership" class="page min-h-screen pt-32 pb-20 px-4 bg-darker">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16 reveal">
+                        <h2 class="text-5xl font-black italic mb-4">CHOOSE YOUR <span class="text-neon">PLAN</span></h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-dark p-10 rounded-3xl border border-gray-800 hover:scale-105 transition-all reveal">
+                            <h3 class="text-xl font-bold mb-2">MONTHLY</h3>
+                            <div class="text-4xl font-black text-neon mb-6">Rs. 3,000</div>
+                            <ul class="space-y-4 text-gray-400 mb-10">
+                                <li><i class="fas fa-check text-neon mr-2"></i> Standard Gym Access</li>
+                                <li><i class="fas fa-check text-neon mr-2"></i> Locker Facility</li>
+                                <li><i class="fas fa-times text-red-500 mr-2"></i> Personal Trainer</li>
+                            </ul>
+                            <button class="w-full py-4 border-2 border-neon text-neon font-black rounded-xl hover:bg-neon hover:text-dark">SELECT PLAN</button>
+                        </div>
+                        <div class="bg-dark p-10 rounded-3xl border-2 border-neon scale-105 relative reveal">
+                            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-neon text-dark px-4 py-1 rounded-full text-xs font-black">MOST POPULAR</div>
+                            <h3 class="text-xl font-bold mb-2">QUARTERLY</h3>
+                            <div class="text-4xl font-black text-neon mb-6">Rs. 7,500</div>
+                            <ul class="space-y-4 text-gray-400 mb-10">
+                                <li><i class="fas fa-check text-neon mr-2"></i> All Gym Access</li>
+                                <li><i class="fas fa-check text-neon mr-2"></i> 24/7 Support</li>
+                                <li><i class="fas fa-check text-neon mr-2"></i> 1 Diet Consultation</li>
+                            </ul>
+                            <button class="w-full py-4 bg-neon text-dark font-black rounded-xl hover:opacity-90">SELECT PLAN</button>
+                        </div>
+                        <div class="bg-dark p-10 rounded-3xl border border-gray-800 hover:scale-105 transition-all reveal">
+                            <h3 class="text-xl font-bold mb-2">ANNUAL</h3>
+                            <div class="text-4xl font-black text-neon mb-6">Rs. 25,000</div>
+                            <ul class="space-y-4 text-gray-400 mb-10">
+                                <li><i class="fas fa-check text-neon mr-2"></i> Full Year Access</li>
+                                <li><i class="fas fa-check text-neon mr-2"></i> Free T-Shirt & Bag</li>
+                                <li><i class="fas fa-check text-neon mr-2"></i> All Amenities</li>
+                            </ul>
+                            <button class="w-full py-4 border-2 border-neon text-neon font-black rounded-xl hover:bg-neon hover:text-dark">SELECT PLAN</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="bg-darker border-t border-gray-900 pt-20 pb-10">
+            <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-16 mb-16">
+                <div>
+                    <span class="text-4xl font-black tracking-tighter">GYM<span class="text-neon">PULSE</span></span>
+                    <p class="text-gray-500 mt-6 leading-relaxed">
+                        Transforming bodies and lives in Karachi since 2015. 
+                        Your journey to greatness starts here.
+                    </p>
+                    <div class="flex gap-4 mt-8">
+                        <a href="#" class="w-12 h-12 rounded-full border border-gray-800 flex items-center justify-center text-xl hover:bg-neon hover:text-dark transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-12 h-12 rounded-full border border-gray-800 flex items-center justify-center text-xl hover:bg-neon hover:text-dark transition-all"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-12 h-12 rounded-full border border-gray-800 flex items-center justify-center text-xl hover:bg-neon hover:text-dark transition-all"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-black mb-8 uppercase tracking-widest">Location</h4>
+                    <p class="text-gray-500 flex items-start gap-4">
+                        <i class="fas fa-map-marker-alt text-neon mt-1"></i>
+                        First Floor, Prince Market, SD-27, <br>Block G, North Nazimabad, Karachi
+                    </p>
+                    <p class="text-gray-500 mt-6 flex items-center gap-4">
+                        <i class="fas fa-phone text-neon"></i>
+                        +92 3XX XXXXXXX
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-black mb-8 uppercase tracking-widest">Working Hours</h4>
+                    <ul class="text-gray-500 space-y-4">
+                        <li class="flex justify-between border-b border-gray-900 pb-2"><span>Mon - Sat:</span> <span class="text-white">6:00 AM - 11:00 PM</span></li>
+                        <li class="flex justify-between border-b border-gray-900 pb-2"><span>Sunday:</span> <span class="text-neon">Closed</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center border-t border-gray-900 pt-8 text-gray-700 text-sm font-bold">
+                &copy; 2026 GYM PULSE FITNESS CLUB. ALL RIGHTS RESERVED.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Router System
+        const router = {
+            navigate(pageId) {
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                
+                // Show target page
+                const target = document.getElementById(pageId);
+                if(target) {
+                    target.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+
+                // Update Navbar Links
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('text-neon');
+                    link.classList.add('text-gray-300');
+                    if(link.innerText.toLowerCase() === pageId) {
+                        link.classList.add('text-neon');
+                        link.classList.remove('text-gray-300');
+                    }
+                });
+
+                // Auto close mobile menu
+                document.getElementById('mobile-menu').classList.add('hidden');
+            }
+        };
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Particle Canvas Logic
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particles = [];
+            for(let i=0; i<70; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2,
+                    sx: Math.random() * 1 - 0.5,
+                    sy: Math.random() * 1 - 0.5
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0,0,canvas.width, canvas.height);
+                ctx.fillStyle = '#CCFF0022'; // Very subtle neon yellow
+                particles.forEach(p => {
+                    p.x += p.sx; p.y += p.sy;
+                    if(p.x < 0) p.x = canvas.width;
+                    if(p.x > canvas.width) p.x = 0;
+                    if(p.y < 0) p.y = canvas.height;
+                    if(p.y > canvas.height) p.y = 0;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Initialize Components
+        window.addEventListener('DOMContentLoaded', () => {
+            initParticles();
+            
+            // Intersection Observer for Reveal animations
+            const observerOptions = { threshold: 0.1 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Navbar background on scroll
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if(window.scrollY > 80) {
+                    nav.classList.add('bg-dark/90', 'backdrop-blur-xl', 'py-2', 'border-b', 'border-gray-900');
+                    nav.classList.remove('py-4');
+                } else {
+                    nav.classList.remove('bg-dark/90', 'backdrop-blur-xl', 'py-2', 'border-b', 'border-gray-900');
+                    nav.classList.add('py-4');
+                }
+            });
+
+            // Fade out loader
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }, 1500);
+        });
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('particles-canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
